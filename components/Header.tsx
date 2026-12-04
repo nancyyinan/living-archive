@@ -76,7 +76,7 @@ export function Header({
       </nav>
       <div className="header-actions">
         <span className="updated">
-          {label('UPDATED NOV 20 2026', 'Updated Nov 20 2026')}
+          {label('UPDATED DEC 04 2026', 'Updated Dec 04 2026')}
         </span>
         <button
           className="text-button theme-trigger"

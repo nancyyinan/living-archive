@@ -481,9 +481,19 @@ function Home({
           <span>CONTENTS</span>
           <span></span>
         </div>
-        {weeks.map((week, index) => (
+        <a className="update-row current" href={sitePath('/eggpedia/')}>
+          <span className="update-number">PROTOTYPE 2</span>
+          <time dateTime="2026-12-04">DEC 04 2026</time>
+          <div className="update-title">
+            <h2>EGGPEDIA / WHO COVERS BREAKFAST?</h2>
+            <p>Assign the work of feeding an early shift, then return to the same budget the next morning.</p>
+          </div>
+          <span className="update-contents">INTERACTIVE 3D EXHIBITION</span>
+          <span className="update-open">ENTER →</span>
+        </a>
+        {weeks.map((week) => (
           <a
-            className={`update-row ${index === 0 ? 'current' : ''}`}
+            className="update-row"
             href={sitePath(week.href)}
             onClick={go(week.href)}
             key={week.number}

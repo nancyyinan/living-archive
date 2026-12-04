@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eggpedia is a participatory encyclopedia of the systems, stories, technologies, and politics contained in an egg.">
+  <title>Eggpedia — The world inside an egg</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <button class="brand" data-route="archive" aria-label="Open the Eggpedia archive">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><strong>eggpedia</strong><small>The egg encyclopedia</small></span>
+    </button>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <button class="nav-link is-active" data-route="archive">Archive</button>
+      <button class="nav-link" data-route="tags">Tags</button>
+      <button class="nav-link" data-route="tapestry">My Tapestry <span class="count-pill" id="saved-count">0</span></button>
+      <button class="nav-link" data-route="contribute">Contribute</button>
+      <button class="nav-link" data-route="about">About</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view is-active" id="view-archive" aria-labelledby="archive-title">
+      <div class="archive-masthead">
+        <div class="hero-copy">
+          <div>
+            <p class="eyebrow">A community-built encyclopedia of an everyday object</p>
+            <h1 id="archive-title">The world<br>inside an egg.</h1>
+          </div>
+          <div class="hero-introduction">
+            <p class="lede">Begin with the shell. Its color is not decoration but evidence: pigment chemistry, genes, the timing of formation, consumer myths, and market sorting all meet on one surface.</p>
+            <div class="archive-stats" aria-label="Archive statistics">
+              <span><strong id="stat-records">0</strong> records</span>
+              <span><strong id="stat-tags">0</strong> tags</span>
+              <span><strong id="stat-sources">0</strong> sources</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="specimen-pedia" aria-labelledby="shell-atlas-title">
+          <header class="specimen-pedia-header">
+            <div>
+              <p class="eyebrow">Specimen pedia · four pigment systems</p>
+              <h2 id="shell-atlas-title">The Shell Atlas</h2>
+            </div>
+            <p>These are research lenses—not USDA grades or four biological species. Select a shell to change the specimen and its evidence together.</p>
+          </header>
+
+          <div class="specimen-tabs" id="specimen-tabs" role="tablist" aria-label="Eggshell specimens">
+            <button class="specimen-tab shell-white" data-specimen="white" role="tab" aria-selected="false"><span class="mini-egg"></span><span><b>01</b> White</span></button>
+            <button class="specimen-tab shell-brown is-active" data-specimen="brown" role="tab" aria-selected="true"><span class="mini-egg"></span><span><b>02</b> Brown</span></button>
+            <button class="specimen-tab shell-blue" data-specimen="blue" role="tab" aria-selected="false"><span class="mini-egg"></span><span><b>03</b> Blue–green</span></button>
+            <button class="specimen-tab shell-speckled" data-specimen="speckled" role="tab" aria-selected="false"><span class="mini-egg"></span><span><b>04</b> Speckled</span></button>
+          </div>
+
+          <div class="specimen-workbench">
+            <div class="hero-visual" id="egg-hero">
+              <div class="egg-scene" id="egg-scene" aria-label="An interactive three-dimensional eggshell specimen on a recycled eggshell plinth"></div>
+              <div class="egg-fallback" aria-hidden="true"><span class="fallback-egg"></span><span class="fallback-plinth"></span></div>
+              <div class="specimen-label"><span id="stage-specimen-number">Specimen 0002</span><strong>Gallus gallus domesticus</strong><small>Move to inspect · select a shell above to compare</small></div>
+            </div>
+            <aside class="specimen-dossier" id="specimen-dossier" role="tabpanel" aria-live="polite"></aside>
+          </div>
+        </section>
+      </div>
+
+      <div class="archive-toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="archive-search" placeholder="Search labor, plastic, price, ritual…" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <label class="sort-control">Sort
+          <select id="sort-select">
+            <option value="relevance">Relevance</option>
+            <option value="oldest">Oldest first</option>
+            <option value="newest">Newest first</option>
+            <option value="title">A–Z</option>
+          </select>
+        </label>
+        <button class="quiet-button" id="surprise-button">Surprise me</button>
+        <div class="view-switch" role="group" aria-label="Archive view">
+          <button class="is-active" data-mode="index" aria-pressed="true">Index</button>
+          <button data-mode="constellation" aria-pressed="false">Constellation</button>
+        </div>
+      </div>
+
+      <div class="archive-layout">
+        <aside class="filter-panel" aria-label="Archive filters">
+          <div class="filter-heading"><h2>Filter the index</h2><button id="clear-filters">Clear</button></div>
+          <fieldset>
+            <legend>System</legend>
+            <div id="category-filters" class="filter-list"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Record status</legend>
+            <label class="check-row"><input type="checkbox" value="curated" data-status-filter checked><span>Curated records</span><small id="curated-count"></small></label>
+            <label class="check-row"><input type="checkbox" value="community" data-status-filter checked><span>Community drafts</span><small id="draft-count"></small></label>
+          </fieldset>
+          <fieldset>
+            <legend>Active tags</legend>
+            <div id="active-tags" class="active-tags"><p>No tag selected.</p></div>
+          </fieldset>
+          <div class="filter-note"><span class="status-dot"></span><p>Community drafts live in this browser until an editorial review system is connected.</p></div>
+        </aside>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="results-heading">
+            <p><strong id="result-count">0 records</strong><span id="result-context"> in the full archive</span></p>
+            <button class="text-button" data-route="contribute">+ Add a record</button>
+          </div>
+          <div id="archive-index" class="record-index"></div>
+          <div id="archive-constellation" class="constellation" hidden></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-tags" aria-labelledby="tags-title">
+      <div class="page-shell">
+        <div class="page-heading split-heading">
+          <div><p class="eyebrow">The archive's connective tissue</p><h1 id="tags-title">Browse by tag</h1><p>Tags make relationships explicit. Each one is a shared lens—not a decorative line.</p></div>
+          <div class="tag-search-wrap"><input type="search" id="tag-search" placeholder="Find a tag…"></div>
+        </div>
+        <div id="tag-directory" class="tag-directory"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-tapestry" aria-labelledby="tapestry-title">
+      <div class="page-shell">
+        <div class="tapestry-heading">
+          <div><p class="eyebrow">Your reading path through the database</p><h1 id="tapestry-title">My Tapestry</h1><p>Save records, arrange them, and add your own annotations. Your collection stays in this browser.</p></div>
+          <div class="tapestry-actions"><button class="quiet-button" id="export-text">Export .txt</button><button class="quiet-button" id="export-json">Export .json</button></div>
+        </div>
+        <div class="collection-meta">
+          <label>Collection title<input id="collection-title" value="My Eggpedia Tapestry" maxlength="80"></label>
+          <label>Working note<textarea id="collection-note" rows="2" placeholder="What question connects these records?"></textarea></label>
+        </div>
+        <div class="tapestry-summary" id="tapestry-summary"></div>
+        <div id="tapestry-list" class="tapestry-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-contribute" aria-labelledby="contribute-title">
+      <div class="contribute-layout">
+        <div class="contribute-intro">
+          <p class="eyebrow">Help the archive grow</p>
+          <h1 id="contribute-title">What does this egg reveal?</h1>
+          <p>Contribute a source, observation, object, policy, price, ritual, advertisement, or contradiction. A useful record does not need to be complete, but it must say where it came from.</p>
+          <ol>
+            <li><span>01</span><p><strong>Name the record.</strong> Be concrete enough that another person can find it.</p></li>
+            <li><span>02</span><p><strong>Locate it in a system.</strong> Tags can cross categories.</p></li>
+            <li><span>03</span><p><strong>Attach evidence.</strong> Community entries begin as drafts.</p></li>
+          </ol>
+        </div>
+        <form id="contribute-form" class="contribute-form">
+          <div class="form-row two-col">
+            <label>Title <span>*</span><input name="title" required maxlength="120" placeholder="e.g. The egg as a unit of work"></label>
+            <label>Period or year<input name="period" maxlength="60" placeholder="e.g. 1957–1971"></label>
+          </div>
+          <div class="form-row two-col">
+            <label>System <span>*</span><select name="category" required id="contribute-category"></select></label>
+            <label>Record type <span>*</span><select name="type" required><option value="">Choose one</option><option>Data point</option><option>Policy or regulation</option><option>Object or technology</option><option>Campaign or advertisement</option><option>Cultural practice</option><option>Artwork or exhibition</option><option>Personal observation</option></select></label>
+          </div>
+          <label>Description <span>*</span><textarea name="description" required rows="5" maxlength="700" placeholder="What happened, and why does it matter to the larger system?"></textarea></label>
+          <label>Source URL <span>*</span><input name="source" required type="url" placeholder="https://…"></label>
+          <label>Tags <span>*</span><input name="tags" required placeholder="labor, advertising, state regulation"><small>Separate tags with commas. Reusing an existing tag connects your record to the archive.</small></label>
+          <label>Your name or alias<input name="contributor" maxlength="80" placeholder="Optional"></label>
+          <label class="consent-row"><input type="checkbox" required><span>I understand this will be stored as an unreviewed Community Draft in this browser.</span></label>
+          <button class="primary-button" type="submit">Add draft to archive</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-about" aria-labelledby="about-title">
+      <div class="page-shell about-shell">
+        <div class="about-hero">
+          <p class="eyebrow">About Eggpedia</p>
+          <h1 id="about-title">The egg is an interface to a system.</h1>
+          <p>Eggpedia treats a familiar object as an index of labor, regulation, disease, logistics, price, nutrition, technology, advertising, and ritual. The project asks what becomes visible when one object is allowed to hold many kinds of evidence.</p>
+        </div>
+        <div class="about-grid">
+          <article><span>01</span><h2>Archive</h2><p>Every claim should remain findable, attributable, and open to correction. The database is the project—not a hidden backend for a decorative interface.</p></article>
+          <article><span>02</span><h2>Tapestry</h2><p>A tapestry is a situated reading of the database: which records someone saves, how they order them, and what they write between them.</p></article>
+          <article><span>03</span><h2>Participation</h2><p>Visitors can contribute records and reuse shared tags. Community drafts remain visibly distinct from curated evidence.</p></article>
+          <article><span>04</span><h2>Editorial care</h2><p>A future public version needs moderation, revision history, contributor credit, stable URLs, and an evidence review queue.</p></article>
+        </div>
+        <blockquote>“Happiness is egg-shaped.”<cite>Julia Haugeneder &amp; Magdalena Kreinecker</cite></blockquote>
+        <div class="source-index"><h2>Current source families</h2><p>Penn State Extension · USDA NASS / ERS / AMS / ARS · U.S. Bureau of Labor Statistics · FDA · Smithsonian Institution · Japan MAFF · PLOS Genetics · PubMed / PMC eggshell pigment studies · <em>Go to Work on an Egg</em></p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="record-drawer" id="record-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <button class="drawer-close" id="drawer-close" aria-label="Close record">×</button>
+    <div id="drawer-content"></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script type="module" src="egg-scene.js"></script>
+</body>
+</html>

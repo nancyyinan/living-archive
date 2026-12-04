@@ -18,6 +18,8 @@ Communication Design thesis archive for Yinan Xue.
 - `WEEK 13` turns a three-week thesis research schedule into a 21-day working page with phases, tasks, and deliverables.
 - `WEEK 14` presents Egg, Otherwise: a participatory data-embroidery prototype in which exploring 14 sourced records unlocks seven documented relationships that can be stitched into a personal evidence map.
 
+- The December 4 entry opens Eggpedia at `/living-archive/eggpedia/`. Its static exhibition and earlier searchable archive live in `public/eggpedia/`.
+
 ### Price, Otherwise framing
 
 - **Research question:** How can interactive data visualization reveal the relationships, delays, and uncertainties hidden behind an everyday price?

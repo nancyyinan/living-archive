@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive exhibition about how capitalism shifts the work of feeding people between a paid shift and an unpaid kitchen.">
+  <title>Eggpedia — Who covers breakfast?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://use.typekit.net/htx6brv.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loading-screen" id="loading-screen" aria-live="polite">
+    <div class="loading-egg" aria-hidden="true"></div>
+
+  </div>
+
+  <div class="space-app" id="space-app">
+    <div class="world" id="world" aria-label="Interactive three-dimensional exhibition about the politics of the egg"></div>
+    <div class="entrance-glass" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="brand" id="brand-button" aria-label="Return to the Eggpedia entrance">
+        <span class="brand-egg" aria-hidden="true"></span>
+        <span><strong>eggpedia</strong></span>
+      </button>
+      <div class="room-readout" aria-live="polite">
+        <span id="room-number">Entrance</span>
+        <strong id="room-name">The familiar object</strong>
+      </div>
+      <nav class="top-actions" aria-label="Project links">
+        <span class="loop-counter" id="loop-counter">LOOP 00</span>
+        <a href="legacy/index.html">Previous archive</a>
+        <button id="world-view" aria-pressed="false">View whole egg</button>
+        <button id="about-button">Field guide</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="entrance-card" id="entrance-card" aria-labelledby="entrance-title">
+        <h1 id="entrance-title">Who covers<br>breakfast?</h1>
+        <div class="entrance-copy">
+          <p>Capitalism organizes our lives through exploitation. As long as that arrangement holds, exploitation can only be shifted. It cannot be ended.</p>
+          <button class="enter-button" id="enter-button">Allocate the work</button>
+        </div>
+
+      </section>
+
+      <nav class="room-map" id="room-map" aria-label="Exhibition rooms">
+        <button class="is-active" data-room="0"><span>Entrance</span></button>
+        <button data-room="1"><span>Ration</span></button>
+        <button data-room="2"><span>Labor</span></button>
+        <button data-room="3"><span>Market</span></button>
+        <button data-room="4"><span>Plastic</span></button>
+        <button data-room="5"><span>Care</span></button>
+        <button data-room="6"><span>Evidence</span></button>
+      </nav>
+
+      <div class="travel-controls" id="travel-controls">
+        <button id="previous-room" aria-label="Previous room">↑</button>
+        <div><span id="progress-label">Entrance</span><i><b id="progress-bar"></b></i></div>
+        <button id="next-room" aria-label="Enter the space behind this room">↓</button>
+      </div>
+
+      <details class="exhibit-index" id="exhibit-index">
+        <summary>Posters &amp; sources</summary>
+        <div><h2>Form studies</h2><div id="poster-links"></div>
+        <h2>Research objects</h2><div id="research-links"></div></div>
+      </details>
+      <aside id="work-account" aria-label="Breakfast allocation" hidden>
+        <strong id="account-heading"></strong>
+        <p id="account-reading" aria-live="polite"></p>
+        <div id="account-options" role="group" aria-label="Assign breakfast preparation" hidden>
+          <button data-assignee="home" aria-pressed="false">Household cook</button>
+          <button data-assignee="canteen" aria-pressed="false">Canteen worker</button>
+        </div>
+      </aside>
+      <button class="room-notes-button" id="room-notes-button">Open room notes</button>
+      <button class="object-action-button" id="object-action-button">Spend the ration token</button>
+      <p class="sr-only" role="status" id="action-status"></p>
+    </main>
+  </div>
+
+  <dialog id="poster-reader" aria-labelledby="poster-title">
+    <div class="reader-layout">
+      <section class="poster-print">
+        <div id="poster-stage" tabindex="0" role="group" aria-label="3D model. Drag or press the left and right arrow keys to rotate."></div>
+        <div class="print-caption"><h2 id="poster-title"></h2><div class="rotate-controls"><button id="rotate-left" aria-label="Rotate model left">↶</button><button id="rotate-right" aria-label="Rotate model right">↷</button></div></div>
+      </section>
+      <section class="reader-copy">
+        <button class="close" data-close aria-label="Close poster">×</button>
+        <div class="view-switch" aria-label="Poster views"><button id="form-view" aria-pressed="true">Form study</button><button id="object-view" aria-pressed="false">Research object</button></div>
+        <div class="reader-body" aria-live="polite"><p id="poster-room"></p><h3 id="reading-title"></h3><p id="reading-text"></p><a id="reading-source" target="_blank" rel="noreferrer"></a></div>
+        <div class="reader-footer"><button id="other-poster"></button></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="story-panel" class="notes" aria-labelledby="story-title">
+    <button class="close" data-close aria-label="Close room notes">×</button>
+    <p id="story-system" class="section-label"></p><h2 id="story-title"></h2><p id="story-question"></p>
+    <div id="story-body"></div><div id="story-evidence"></div><div id="story-sources"></div>
+  </dialog>
+  <dialog id="field-guide" class="notes" aria-labelledby="guide-title">
+    <button class="close" data-close aria-label="Close field guide">×</button>
+    <h2 id="guide-title">Field guide</h2>
+    <p>In this exhibition scenario, a workplace adds breakfast for its early shift and budgets no additional paid preparation time. Assign the work at the ration shelf. Follow what happens to the person you choose, then revisit the decision when the room returns. The posters document historical cases and research behind the scenario.</p>
+    <dl><dt>Explore a room</dt><dd>Drag to look around. Try the shelf token, clock, scale, cooker, houses or archive table to change the scene.</dd>
+    <dt>Read a poster</dt><dd>Select a hanging sheet or its title under Posters &amp; sources. The form titles come from the labels in the reference photograph. Eggpedia pairs each with a research object and a source. Turn either sculpture to inspect it.</dd>
+    <dt>Move through the exhibition</dt><dd>Click or tap the dark doorway behind the exhibits to move forward. Use ↓ for the next room and ↑ to go back, on screen or on your keyboard. The six rooms share a path around an eggshell. Keep going from Evidence to return to Ration, or choose View whole egg to see where the rooms stand. Drag the egg to turn it and select a sheet to visit its room.</dd></dl>
+    <a href="legacy/index.html">Visit the original searchable archive</a>
+  </dialog>
+  <noscript>Enable JavaScript to visit the exhibition or <a href="legacy/index.html">open the archive</a>.</noscript>
+  <script type="module">
+    import('./space.js').catch(error => {
+      console.error(error);
+      document.getElementById("loading-screen").classList.add("is-hidden");
+      const message = document.querySelector('.entrance-copy > p');
+      message.textContent = 'The 3D gallery could not start in this browser. The exhibition archive is available below.';
+      const archive = document.createElement('a');
+      archive.className = 'enter-button';
+      archive.href = 'legacy/index.html';
+      archive.textContent = 'Open the archive';
+      document.getElementById('enter-button').replaceWith(archive);
+    });
+  </script>
+</body>
+</html>
